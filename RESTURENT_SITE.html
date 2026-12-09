@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How We Operate — Blend & Bite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B1412;
+    --deep: #0E3B34;
+    --deep-2: #10473D;
+    --glass: #EDF1EC;
+    --glass-2: #E3EAE3;
+    --paper: #FFFFFF;
+    --mango: #F5B428;
+    --mango-dark: #D89A15;
+    --berry: #8E2F52;
+    --muted: #5C6B63;
+    --line: rgba(11, 20, 18, .14);
+    --line-dark: rgba(237, 241, 236, .18);
+
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --text: "Fraunces", Georgia, "Times New Roman", serif;
+
+    --t-hero: clamp(2.5rem, 5.4vw, 5rem);
+    --t-xl: clamp(2rem, 3.9vw, 3.4rem);
+    --t-lg: clamp(1.55rem, 2.5vw, 2.2rem);
+    --t-md: 1.25rem;
+    --t-body: 1.0625rem;
+    --t-sm: .9375rem;
+    --t-xs: .8125rem;
+
+    --s1: .5rem; --s2: .875rem; --s3: 1.25rem; --s4: 2rem; --s5: 3rem; --s6: 4.5rem; --s7: 7rem;
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --maxw: 1320px;
+
+    --r-xs: 4px; --r-sm: 8px; --r-lg: 20px; --r-pill: 999px;
+    --ease: cubic-bezier(.22, .7, .3, 1);
+    --shadow: 0 18px 50px -24px rgba(11, 20, 18, .45);
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #FFFFFF; --glass: #EDF1EC; }
+  }
+  :root[data-theme="dark"] { --paper: #FFFFFF; --glass: #EDF1EC; }
+
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--glass);
+    color: var(--ink);
+    font-family: var(--text);
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: var(--t-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .display {
+    font-family: var(--display);
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--s2) var(--gutter);
+    max-width: var(--maxw); margin: 0 auto;
+  }
+  .brand-mark {
+    font-family: var(--display); font-size: 1.3rem; font-weight: 800;
+    color: var(--deep);
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: -0.02em;
+  }
+  .brand-mark .mark {
+    width: 30px; height: 30px; border-radius: var(--r-sm);
+    background: var(--deep); color: var(--mango);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 800;
+  }
+  .nav-links { display: flex; gap: var(--s4); font-size: var(--t-sm); color: var(--muted); font-family: var(--display); font-weight: 500; }
+  .nav-links a { text-decoration: none; transition: color .2s var(--ease); }
+  .nav-links a:hover { color: var(--deep); }
+  .nav-cta {
+    background: var(--deep);
+    color: var(--paper);
+    padding: 11px 24px;
+    font-size: var(--t-sm);
+    font-family: var(--display); font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+    transition: background .2s var(--ease);
+  }
+  .nav-cta:hover { background: var(--deep-2); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: var(--s7) var(--gutter) var(--s6);
+    max-width: var(--maxw); margin: 0 auto;
+    background: var(--paper);
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    color: var(--berry);
+    font-size: var(--t-xs);
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: var(--s3);
+    padding: 6px 14px;
+    background: var(--glass);
+    border-radius: var(--r-pill);
+  }
+  .hero h1 {
+    font-size: var(--t-hero);
+    line-height: 1.02;
+    max-width: 14ch;
+  }
+  .hero .sub {
+    margin-top: var(--s3);
+    max-width: 46ch;
+    font-family: var(--text);
+    font-size: var(--t-md);
+    color: var(--muted);
+  }
+  .hero .sub em { color: var(--berry); font-style: italic; }
+
+  .stat-strip {
+    margin-top: var(--s6);
+    background: var(--deep);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: var(--s4) var(--s5);
+    display: flex; gap: var(--s5); flex-wrap: wrap;
+  }
+  .stat-strip div { max-width: 240px; }
+  .stat-strip .num { font-family: var(--display); font-size: var(--t-lg); color: var(--mango); font-weight: 800; }
+  .stat-strip .lbl { font-size: var(--t-sm); color: rgba(237,241,236,.82); margin-top: 4px; font-family: var(--text); }
+
+  /* ---------- Section shells ---------- */
+  section { padding: var(--s7) 0; }
+  .section-light { background: var(--paper); }
+  .section-glass { background: var(--glass); }
+  .section-head { max-width: 640px; margin-bottom: var(--s6); }
+  .section-head .eyebrow {
+    font-family: var(--display); font-size: var(--t-xs); font-weight: 600;
+    color: var(--berry); margin-bottom: var(--s1);
+  }
+  .section-head h2 { font-size: var(--t-xl); font-weight: 700; }
+  .section-head p { margin-top: var(--s2); color: var(--muted); font-family: var(--text); font-size: var(--t-md); max-width: 54ch; }
+
+  /* ---------- Process timeline ---------- */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 27px; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--line) 8%, var(--line) 92%, transparent);
+  }
+  @media (min-width: 860px) {
+    .timeline::before { left: 50%; margin-left: -0.5px; }
+  }
+  .step {
+    position: relative;
+    padding-left: 72px;
+    margin-bottom: var(--s6);
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    position: absolute; left: 0; top: 0;
+    width: 55px; height: 55px;
+    border-radius: var(--r-sm);
+    background: var(--deep);
+    color: var(--mango);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 1.1rem; font-weight: 800;
+    z-index: 2;
+  }
+  .step h3 { font-size: var(--t-lg); font-weight: 700; margin-bottom: var(--s1); }
+  .step .slang { color: var(--berry); font-style: italic; font-family: var(--text); font-size: 1.05rem; }
+  .step p { color: var(--muted); margin-top: var(--s2); max-width: 62ch; font-family: var(--text); }
+  .step .tags { margin-top: var(--s2); display: flex; gap: var(--s1); flex-wrap: wrap; }
+  .step .tags span {
+    font-size: var(--t-xs); color: var(--deep);
+    background: var(--glass-2);
+    border-radius: var(--r-pill);
+    padding: 5px 12px;
+    font-family: var(--display); font-weight: 500;
+  }
+
+  @media (min-width: 860px) {
+    .step { width: 46%; padding-left: 0; padding-right: 0; }
+    .step:nth-child(odd) { margin-right: 54%; text-align: left; }
+    .step:nth-child(even) { margin-left: 54%; }
+    .step .step-num { left: auto; }
+    .step:nth-child(odd) .step-num { right: -82px; }
+    .step:nth-child(even) .step-num { left: -82px; }
+  }
+
+  /* ---------- Quote break ---------- */
+  .quote-break {
+    padding: var(--s6) var(--gutter);
+    text-align: center;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-break::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(600px 300px at 50% 0%, rgba(245,180,40,0.12), transparent);
+  }
+  .quote-break blockquote {
+    position: relative;
+    font-family: var(--text);
+    font-style: italic;
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+    color: var(--paper);
+    max-width: 18ch;
+    margin: 0 auto;
+    line-height: 1.35;
+  }
+  .quote-break cite {
+    position: relative;
+    display: block; margin-top: var(--s2); font-style: normal;
+    font-family: var(--display); font-size: var(--t-xs); color: var(--mango); font-weight: 600;
+  }
+
+  /* ---------- Features grid ---------- */
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3);
+  }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .feature {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: var(--s4) var(--s3);
+    transition: box-shadow .25s var(--ease), transform .25s var(--ease);
+  }
+  .feature:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .feature h3 { font-size: var(--t-md); font-weight: 700; margin-bottom: var(--s1); }
+  .feature p { color: var(--muted); font-size: var(--t-sm); font-family: var(--text); }
+  .feature .tag {
+    color: var(--mango-dark); background: #FCF3DD;
+    font-size: var(--t-xs); font-family: var(--display); font-weight: 600;
+    padding: 4px 10px; border-radius: var(--r-pill);
+    margin-bottom: var(--s2); display: inline-block;
+  }
+
+  /* ---------- Hygiene banner ---------- */
+  .hygiene {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5);
+    align-items: center;
+  }
+  @media (max-width: 780px) { .hygiene { grid-template-columns: 1fr; } }
+  .hygiene-list { list-style: none; margin: 0; padding: 0; }
+  .hygiene-list li {
+    display: flex; gap: var(--s2); padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--text);
+  }
+  .hygiene-list li:first-child { padding-top: 0; }
+  .hygiene-list li::before { content: '—'; color: var(--berry); flex-shrink: 0; }
+  .hygiene-list strong { color: var(--ink); font-weight: 600; font-family: var(--display); }
+
+  .hygiene-card {
+    background: var(--deep);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: var(--s5);
+  }
+  .hygiene-card .display { font-size: 3.6rem; color: var(--mango); line-height: 1; font-weight: 800; }
+  .hygiene-card p.label { margin-top: var(--s2); color: var(--paper); font-family: var(--text); font-size: var(--t-md); }
+  .hygiene-card .fine { margin-top: var(--s4); font-size: var(--t-sm); color: rgba(237,241,236,.7); border-top: 1px solid var(--line-dark); padding-top: var(--s3); font-family: var(--text); }
+
+  /* ---------- Closing CTA ---------- */
+  .cta {
+    text-align: center;
+    padding: var(--s7) var(--gutter);
+  }
+  .cta h2 {
+    font-size: var(--t-xl);
+    max-width: 16ch;
+    margin: 0 auto;
+  }
+  .cta p { margin-top: var(--s2); color: var(--muted); font-family: var(--text); font-size: var(--t-md); }
+  .cta-buttons { margin-top: var(--s4); display: flex; gap: var(--s2); justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 30px;
+    text-decoration: none;
+    font-size: var(--t-sm);
+    font-family: var(--display); font-weight: 600;
+    border-radius: var(--r-pill);
+    transition: transform .15s var(--ease), background .2s var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--mango); color: var(--ink); }
+  .btn-primary:hover { background: var(--mango-dark); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--deep); }
+
+  footer {
+    background: var(--deep);
+    padding: var(--s6) var(--gutter) var(--s4);
+  }
+  .footer-grid {
+    max-width: var(--maxw); margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s5);
+    padding-bottom: var(--s5);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-grid .brand-mark { color: var(--paper); }
+  .footer-grid .brand-mark .mark { background: var(--mango); color: var(--deep); }
+  .footer-grid p { color: rgba(237,241,236,.75); font-family: var(--text); margin-top: var(--s2); max-width: 32ch; }
+  .footer-col h4 { font-family: var(--display); color: var(--mango); font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.02em; margin-bottom: var(--s2); }
+  .footer-col a, .footer-col div { display: block; color: rgba(237,241,236,.82); text-decoration: none; font-size: var(--t-sm); margin-bottom: var(--s1); font-family: var(--text); }
+  .footer-col a:hover { color: var(--mango); }
+  .footer-bottom {
+    max-width: var(--maxw); margin: 0 auto;
+    padding-top: var(--s3);
+    color: rgba(237,241,236,.55); font-size: var(--t-xs); font-family: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand-mark"><span class="mark">B&B</span>Blend &amp; Bite</div>
+    <nav class="nav-links">
+      <a href="#process">Our Process</a>
+      <a href="#features">Experience</a>
+      <a href="#hygiene">Hygiene</a>
+    </nav>
+    <a class="nav-cta" href="#book">Book a table</a>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="hero-eyebrow">How we operate</span>
+  <h1>Behind every plate,<br>there's a whole process cooking.</h1>
+  <p class="sub">Blend &amp; Bite isn't just a restaurant — it's a table where <em>dadi ke nuskhe</em> meet Gen-Z's cravings. This is the full picture: what happens between the kitchen and your first bite, so you know exactly who's cooking, packing, and delivering your meal.</p>
+
+  <div class="stat-strip">
+    <div>
+      <div class="num">01</div>
+      <div class="lbl">Sourced fresh, every single morning — no leftovers, no shortcuts</div>
+    </div>
+    <div>
+      <div class="num">06</div>
+      <div class="lbl">Checkpoints your food passes through before it reaches you</div>
+    </div>
+    <div>
+      <div class="num">100%</div>
+      <div class="lbl">Hygiene-certified kitchen, run by five college founders who mean business</div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="section-glass">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The process</div>
+      <h2>The journey from mandi to your table</h2>
+      <p>Started by five college students who were done choosing between "authentic" and "aesthetic" — we built a process where nothing is left to chance. Here's exactly what happens, step by step.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Sourcing</h3>
+        <div class="slang">Fresh maal, no jugaad.</div>
+        <p>Every morning, our sourcing team picks produce directly from local farmers and trusted vendors — nothing sits in cold storage for days. Vegetables, meat, and dairy are graded on arrival; anything that doesn't meet spec goes back, no exceptions.</p>
+        <div class="tags"><span>Daily sourcing</span><span>Local vendors</span><span>Quality grading</span></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Kitchen hygiene</h3>
+        <div class="slang">Saaf-suthra, seedha dil se.</div>
+        <p>Before an apron goes on, every staff member clears a temperature and hand-hygiene check. Stations are sanitized between shifts, gloves and hairnets are non-negotiable, and our kitchen follows FSSAI-aligned protocols with routine internal audits.</p>
+        <div class="tags"><span>FSSAI aligned</span><span>Sanitized stations</span><span>Daily audits</span></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Cooking, curated</h3>
+        <div class="slang">Nani ka pyaar, chef ka precision.</div>
+        <p>Our chefs blend generational recipes — the kind your grandmother would approve of — with techniques that keep things exciting for younger palates. Every dish is built to a standard recipe card, so what you loved last time tastes the same today.</p>
+        <div class="tags"><span>Standard recipes</span><span>Trained chefs</span><span>Consistent taste</span></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Quality check</h3>
+        <div class="slang">Ek bite, poora sach.</div>
+        <p>Nothing leaves the kitchen without a second pair of eyes. A floor supervisor checks portioning, plating, and temperature on every single order before it's cleared for packaging — because "chalta hai" doesn't chalta here.</p>
+        <div class="tags"><span>Portion checks</span><span>Temperature control</span><span>Supervisor sign-off</span></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">05</div>
+        <h3>Packaging</h3>
+        <div class="slang">Dil se banaya, dimaag se packed.</div>
+        <p>Leak-proof, tamper-evident, and insulated to hold temperature — our packaging is built so curries don't spill and fries don't go soggy. It's also low-waste by design, because we're building a brand the planet doesn't have to side-eye.</p>
+        <div class="tags"><span>Tamper-evident</span><span>Leak-proof</span><span>Low-waste materials</span></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">06</div>
+        <h3>Delivery</h3>
+        <div class="slang">Jaldi bhi, care ke saath bhi.</div>
+        <p>From kitchen to doorstep, your order is tracked in real time. Delivery partners are trained on handling and hygiene, routes are optimized for speed, and every bag is sealed right up to the second it's in your hands.</p>
+        <div class="tags"><span>Live tracking</span><span>Trained partners</span><span>Sealed till handoff</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="quote-break">
+  <blockquote>"Zaika bhi, vibe bhi — no cap."</blockquote>
+  <cite>— the whole point of Blend & Bite</cite>
+</div>
+
+<section id="features" class="section-light">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why it's seamless</div>
+      <h2>The seamless bits, sorted</h2>
+      <p>Good food is table stakes. What makes the experience effortless is everything around it — here's what we've built to make sure you never have to think twice.</p>
+    </div>
+
+    <div class="grid">
+      <div class="feature">
+        <span class="tag">Speed</span>
+        <h3>Quick delivery</h3>
+        <p>Optimized kitchen-to-door timing means your order isn't sitting around getting cold — it's moving the second it's ready.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Booking</span>
+        <h3>Easy reservations</h3>
+        <p>Book a table in under a minute, right from the website or app. No calls, no waiting on hold, no "please try again later."</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Occasions</span>
+        <h3>Themed special bookings</h3>
+        <p>Retro dinner for the grandparents, pastel aesthetic for a birthday, moody lighting for a date — pick a theme and we'll set the table.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Hygiene</span>
+        <h3>Certified, checked, repeated</h3>
+        <p>Not a one-time badge on the wall — hygiene checks happen every shift, every day, tracked and logged.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">People</span>
+        <h3>Trained, courteous staff</h3>
+        <p>Every team member — kitchen to floor to delivery — goes through onboarding on hygiene, hospitality, and handling.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Feedback</span>
+        <h3>We actually listen</h3>
+        <p>Every order carries a quick feedback loop straight back to the founders' table — literally, five of us read it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hygiene" class="section-glass">
+  <div class="wrap">
+    <div class="hygiene">
+      <div>
+        <div class="section-head" style="margin-bottom: var(--s3);">
+          <div class="eyebrow">Trust, by design</div>
+          <h2>Hygiene isn't a checkbox here</h2>
+          <p>We built Blend & Bite knowing that trust is earned in the kitchen before it's earned at the table. Here's what runs quietly in the background, every single day.</p>
+        </div>
+        <ul class="hygiene-list">
+          <li><strong>Daily staff health checks</strong> — temperature and wellness screening before every shift.</li>
+          <li><strong>Sanitized prep stations</strong> — cleaned and inspected between every use, not just at closing.</li>
+          <li><strong>Sealed cold-chain storage</strong> — raw ingredients never share space with cooked food.</li>
+          <li><strong>Routine internal audits</strong> — unannounced checks to keep standards honest.</li>
+        </ul>
+      </div>
+      <div class="hygiene-card">
+        <div class="display">0</div>
+        <p class="label">Compromises on how your food is handled — from mandi to your table.</p>
+        <p class="fine">Blend & Bite is built and run by five college founders who treat hygiene as the foundation of the brand, not an afterthought.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta section-light" id="book">
+  <h2>Your table's ready. Your vibe, your call.</h2>
+  <p>Book a regular table or set up a themed experience — either way, the process behind it stays the same: clean, careful, and cooked with intent.</p>
+  <div class="cta-buttons">
+    <a class="btn btn-primary" href="#">Book a table</a>
+    <a class="btn btn-ghost" href="#">Order for delivery</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="brand-mark"><span class="mark">B&B</span>Blend &amp; Bite</div>
+      <p>A table for every generation — Indian, global, and everything Gen-Z is craving. Built by five college founders, cooked with intent.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <a href="#process">Our process</a>
+      <a href="#features">Experience</a>
+      <a href="#hygiene">Hygiene</a>
+      <a href="#book">Book a table</a>
+    </div>
+    <div class="footer-col">
+      <h4>Reach us</h4>
+      <div>hello@blendandbite.in</div>
+      <div>WhatsApp us</div>
+      <div>Open 11am – 11pm, daily</div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Blend & Bite. Built by five founders, one table at a time.</div>
+</footer>
+
+</body>
+</html>
